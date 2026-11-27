@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Куратор и его структура: 5 правил взаимодействия</title>
+<meta name="description" content="Курс на 30 минут для руководителей агентских структур 1–9 уровней: 5 правил взаимодействия куратора с курируемыми и нижними уровнями.">
+<style>
+:root{
+  --blue:#0f4c81;--blue-d:#0b3a63;--blue-l:#e7eff7;
+  --orange:#d9822b;--orange-l:#fbefe2;
+  --green:#1f8a5b;--green-l:#e5f4ec;
+  --red:#b4432f;--red-l:#f8e7e3;
+  --bg:#f6f7f9;--card:#fff;--text:#1d2733;--muted:#5b6775;--line:#dfe4ea;
+  --radius:14px;--shadow:0 1px 3px rgba(15,40,70,.08),0 4px 14px rgba(15,40,70,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+h1,h2,h3{line-height:1.25;margin:0 0 .6em}
+h2{font-size:1.6rem;color:var(--blue)}
+h3{font-size:1.1rem}
+p{margin:0 0 1em}
+a{color:var(--blue)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* progress */
+#readbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--orange);z-index:60;transition:width .1s}
+
+/* header */
+header.hero{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-d) 100%);color:#fff;padding:48px 0 40px}
+.badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px;font-size:.85rem;margin-bottom:16px}
+.hero h1{font-size:2.2rem;margin-bottom:.4em}
+.hero p.lead{font-size:1.1rem;opacity:.92;max-width:680px}
+.plan{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:26px;padding:0;list-style:none;counter-reset:p}
+.plan li{counter-increment:p}
+.plan a{display:block;height:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:10px 12px;color:#fff;text-decoration:none;font-size:.92rem;line-height:1.35}
+.plan a::before{content:counter(p);display:block;font-weight:700;color:var(--orange);font-size:1.2rem}
+.plan a:hover{background:rgba(255,255,255,.18)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top a{flex:0 0 auto;padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;white-space:nowrap}
+nav.top a:hover{background:var(--blue-l);color:var(--blue)}
+nav.top a.active{background:var(--blue);color:#fff}
+
+section{padding:48px 0;scroll-margin-top:56px}
+section:nth-of-type(even){background:#fff}
+.sub{color:var(--muted);margin-top:-.3em}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* why */
+.chain{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:560px;margin:10px auto 32px}
+.lvl{border-radius:12px;padding:12px 16px;border:2px solid var(--blue);background:#fff}
+.lvl b{display:block;color:var(--blue)}
+.lvl span{font-size:.9rem;color:var(--muted)}
+.lvl.l1{background:var(--blue);color:#fff}.lvl.l1 b{color:#fff}.lvl.l1 span{color:#dbe7f3}
+.lvl.l2{margin-left:6%}.lvl.l3{margin-left:12%;border-style:dashed}.lvl.l4{margin-left:18%;border-style:dotted}
+.arrow{text-align:center;color:var(--orange);font-size:.85rem;font-weight:600;padding:4px 0;margin-left:10%}
+.prs .card h3{display:flex;align-items:center;gap:8px}
+.prs .ico{width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;font-size:1rem;flex:0 0 auto}
+.ico.p{background:var(--red-l);color:var(--red)}.ico.s{background:var(--blue-l);color:var(--blue)}.ico.r{background:var(--green-l);color:var(--green)}
+.prs ul{margin:0;padding-left:18px}
+.sources{margin-top:32px}
+.sources ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sources li{background:var(--bg);border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px}
+section:nth-of-type(odd) .sources li{background:#fff}
+
+/* rules */
+.rule{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;border:1px solid var(--line)}
+.rule>button.rh{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;padding:18px 20px;cursor:pointer}
+.rule>button.rh:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.num{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.1rem}
+.rh .t{flex:1}
+.rh .t b{display:block;font-size:1.08rem;line-height:1.3}
+.rh .t small{color:var(--muted);font-size:.9rem}
+.chev{flex:0 0 auto;transition:transform .2s;color:var(--blue);font-size:1.2rem}
+.rule.open .chev{transform:rotate(180deg)}
+.rb{display:none;padding:0 20px 20px}
+.rule.open .rb{display:block}
+.do,.dont{border-radius:10px;padding:14px 16px}
+.do{background:var(--green-l);border-left:4px solid var(--green)}
+.dont{background:var(--red-l);border-left:4px solid var(--red)}
+.do h4{color:var(--green)}.dont h4{color:var(--red)}
+.do h4,.dont h4,.world h4{margin:0 0 6px;font-size:.98rem}
+.do ul,.dont ul{margin:0;padding-left:18px}
+.phrase{margin:14px 0;padding:14px 16px;background:var(--orange-l);border-radius:10px;font-style:italic;position:relative}
+.phrase::before{content:"Готовая фраза";display:block;font-style:normal;font-weight:700;font-size:.8rem;color:var(--orange);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.world{margin-top:14px;padding:14px 16px;border:1px dashed var(--blue);border-radius:10px;background:var(--blue-l)}
+.world h4{color:var(--blue)}
+.world p{margin:0}
+.excl{margin-top:12px;font-size:.95rem}
+.ctrl{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:7px 16px;cursor:pointer}
+.btn:hover{background:var(--blue-l)}
+
+/* important */
+.theses{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;counter-reset:t}
+.theses li{counter-increment:t;background:var(--bg);border-radius:12px;padding:16px 16px 16px 56px;position:relative;font-weight:600}
+.theses li::before{content:counter(t);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:700}
+.theses li.ex{background:var(--red-l)}
+.theses li.ex::before{background:var(--red)}
+.formula{margin-top:24px;background:var(--blue);color:#fff;border-radius:var(--radius);padding:22px;text-align:center}
+.formula small{display:block;opacity:.8;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;margin-bottom:6px}
+.formula b{font-size:1.35rem;line-height:1.4}
+
+/* checklist */
+.cgroup{margin-bottom:24px}
+.cgroup h3{color:var(--blue);font-size:1rem;margin-bottom:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .2s,border-color .2s}
+.item .q{font-weight:500;margin-bottom:10px}
+.item .ans{display:flex;gap:8px}
+.item .ans button{font:inherit;font-weight:600;flex:1;max-width:160px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.item .ans button:hover{border-color:var(--blue)}
+.item .ans button.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.item .fb{display:none;margin-top:10px;font-size:.93rem}
+.item.ok{background:var(--green-l);border-color:var(--green)}
+.item.bad{background:var(--red-l);border-color:var(--red)}
+.item.ok .fb,.item.bad .fb{display:block}
+.item.ok .fb b{color:var(--green)}.item.bad .fb b{color:var(--red)}
+.panel{position:sticky;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(15,40,70,.08);padding:12px 0;margin-top:20px}
+.panel .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.panel .stat{font-weight:700}
+.bar{flex:1;min-width:120px;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.verdict{flex-basis:100%;display:none;padding:10px 14px;border-radius:10px;background:var(--orange-l);font-weight:600}
+.verdict.show{display:block}
+.note{color:var(--muted);font-size:.9rem}
+
+/* contacts */
+.contact{display:flex;flex-direction:column;gap:6px}
+.contact b{font-size:1.15rem}
+.contact a{font-size:1.1rem;font-weight:600}
+footer{padding:24px 0;color:var(--muted);font-size:.85rem;text-align:center}
+
+@media (max-width:720px){
+  body{font-size:15.5px}
+  .wrap{padding:0 16px}
+  header.hero{padding:36px 0 30px}
+  .hero h1{font-size:1.6rem}
+  h2{font-size:1.35rem}
+  .plan{grid-template-columns:repeat(3,1fr)}
+  .grid3,.grid2,.theses{grid-template-columns:1fr}
+  .lvl.l2{margin-left:4%}.lvl.l3{margin-left:8%}.lvl.l4{margin-left:12%}
+  .rule>button.rh{padding:16px}
+  .rb{padding:0 16px 16px}
+  .item .ans button{max-width:none;min-height:48px}
+  section{padding:36px 0}
+}
+@media print{
+  nav.top,#readbar,.ctrl,.panel .btn,.item .ans{display:none!important}
+  body{background:#fff}
+  header.hero{background:none;color:#000;padding:10px 0}
+  .badge,.plan a{color:#000;border-color:#999;background:none}
+  .hero p.lead{opacity:1}
+  .rb{display:block!important}
+  .chev{display:none}
+  .rule,.card,.item{box-shadow:none;break-inside:avoid}
+  .panel{position:static;box-shadow:none;border:0}
+  section{padding:16px 0;background:#fff!important}
+  .formula{background:none;color:#000;border:2px solid #000}
+}
+</style>
+</head>
+<body>
+<div id="readbar" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Курс на 30 минут · уровни 1–9</span>
+    <h1>Куратор и его структура: 5&nbsp;правил взаимодействия</h1>
+    <p class="lead">Как работать с непосредственными курируемыми и с нижними уровнями, у которых есть свои руководители, — без двойных указаний, конфликтов и потери авторитета. На основе международного управленческого опыта.</p>
+    <ol class="plan">
+      <li><a href="#why">Зачем это нужно</a></li>
+      <li><a href="#rules">5 главных правил</a></li>
+      <li><a href="#important">Что важно для каждого руководителя</a></li>
+      <li><a href="#check">Чек-лист самопроверки</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ol>
+  </div>
+</header>
+
+<nav class="top" aria-label="Разделы курса">
+  <div class="wrap">
+    <a href="#why">Зачем</a>
+    <a href="#rules">5 правил</a>
+    <a href="#important">Что важно</a>
+    <a href="#check">Чек-лист</a>
+    <a href="#contacts">Контакты</a>
+  </div>
+</nav>
+
+<main>
+<!-- 1. WHY -->
+<section id="why">
+  <div class="wrap">
+    <h2>Зачем это нужно</h2>
+    <p class="sub">Куратор влияет не только на своих курируемых, но и на все уровни ниже. Чем глубже структура, тем важнее единые правила.</p>
+
+    <div class="chain" role="img" aria-label="Схема уровней структуры">
+      <div class="lvl l1"><b>Вы — куратор</b><span>Отвечаете за всю ветку и силу её руководителей</span></div>
+      <div class="arrow">↓ ставите задачи и развиваете</div>
+      <div class="lvl l2"><b>Непосредственный курируемый</b><span>Ваша прямая зона: цели, задачи, обратная связь</span></div>
+      <div class="arrow">↓ он руководит своими людьми</div>
+      <div class="lvl l3"><b>Его руководители</b><span>Вы слушаете и поддерживаете, но не командуете «через голову»</span></div>
+      <div class="arrow">↓ они руководят своими людьми</div>
+      <div class="lvl l4"><b>Агенты нижних уровней</b><span>Вы открыты для них, но вопросы возвращаются в цепочку</span></div>
+    </div>
+
+    <div class="grid3 prs">
+      <div class="card">
+        <h3><span class="ico p">!</span>Проблема</h3>
+        <ul>
+          <li>Двойные указания: агент получает задачи и от руководителя, и от куратора «через голову».</li>
+          <li>Руководители среднего звена теряют авторитет.</li>
+          <li>Размыта ответственность за результат.</li>
+          <li>Конфликты и уход агентов «к тому, кто выше».</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ico s">⇄</span>Решение</h3>
+        <p>Пять простых правил взаимодействия куратора со своими курируемыми и с нижними уровнями. Каждое опирается на проверенный мировой управленческий опыт.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico r">✓</span>Результат</h3>
+        <ul>
+          <li>У каждого агента один руководитель и понятные задачи.</li>
+          <li>Руководители ветки сильнее и самостоятельнее.</li>
+          <li>Меньше конфликтов и ухода агентов.</li>
+          <li>Куратор тратит время на развитие, а не на «тушение пожаров».</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h3>На чём основаны правила</h3>
+      <ul>
+        <li><b>Принцип единоначалия Анри Файоля</b> — у каждого сотрудника один непосредственный руководитель.</li>
+        <li><b>Skip-level встречи</b> (Google, Microsoft, Intel) — регулярные встречи «через уровень», чтобы слышать людей, не подрывая их руководителей.</li>
+        <li><b>«Высокоэффективный менеджмент» Энди Гроува</b> (Intel) — результат руководителя равен результату его команды и тех, на кого он влияет.</li>
+        <li><b>Агентская модель в страховании</b> — практики агентских сетей США и MDRT по развитию руководителей и удержанию агентов.</li>
+        <li><b>Коучинговая модель GROW Джона Уитмора</b> — развитие через вопросы: цель, реальность, варианты, воля.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2. RULES -->
+<section id="rules">
+  <div class="wrap">
+    <h2>5 главных правил</h2>
+    <p class="sub">Нажмите на правило, чтобы раскрыть его.</p>
+    <div class="ctrl"><button class="btn" type="button" id="openAll">Раскрыть все</button><button class="btn" type="button" id="closeAll">Свернуть все</button></div>
+
+    <div class="rule open">
+      <button class="rh" type="button" aria-expanded="true"><span class="num">1</span><span class="t"><b>Управляй через руководителя, а не через его голову</b><small>Задачи нижним уровням — только через их руководителя</small></span><span class="chev">▾</span></button>
+      <div class="rb">
+        <p>У каждого агента должен быть один руководитель, от которого он получает задачи. Если куратор ставит задачи агентам напрямую, руководитель ветки теряет авторитет, а агент — понимание, кого слушать.</p>
+        <div class="grid2">
+          <div class="do"><h4>✓ Делаем</h4><ul><li>Ставим задачу руководителю ветки, а он — своим людям.</li><li>Обсуждаем несогласие с решением руководителя один на один.</li><li>Договариваемся с руководителем о сроках и форме обратной связи.</li></ul></div>
+          <div class="dont"><h4>✕ Не делаем</h4><ul><li>Не даём указаний агентам «через голову» их руководителя.</li><li>Не отменяем решения руководителя при его людях.</li><li>Не пишем поручения напрямую в общий чат ветки.</li></ul></div>
+        </div>
+        <div class="phrase">«Я поставлю задачу вашему руководителю, он вернётся к вам с деталями».</div>
+        <div class="world"><h4>🌍 Мировой опыт</h4><p>Принцип единоначалия Анри Файоля (один из 14 принципов управления): у сотрудника должен быть только один начальник. Цепочка командования (chain of command) — базовый принцип управления в армии, бизнесе и крупных продажных сетях.</p></div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <button class="rh" type="button" aria-expanded="false"><span class="num">2</span><span class="t"><b>Встречи «через уровень» — чтобы слушать, а не командовать</b><small>Регулярно, руководитель предупреждён, выводы передаются ему</small></span><span class="chev">▾</span></button>
+      <div class="rb">
+        <p>Встречи с нижними уровнями нужны, чтобы понимать настроение и проблемы ветки. Это инструмент обратной связи, а не способ управлять напрямую.</p>
+        <div class="grid2">
+          <div class="do"><h4>✓ Делаем</h4><ul><li>Проводим встречи регулярно — не реже раза в квартал.</li><li>Заранее предупреждаем руководителя и объясняем цель встречи.</li><li>Задаём вопросы и слушаем: что мешает, что помогает.</li><li>Передаём выводы руководителю и вместе решаем, что делать.</li></ul></div>
+          <div class="dont"><h4>✕ Не делаем</h4><ul><li>Не раздаём поручения и не принимаем решения на месте.</li><li>Не обсуждаем и не критикуем руководителя при его людях.</li><li>Не проводим встречу «тайком» от руководителя.</li></ul></div>
+        </div>
+        <div class="phrase">«Я здесь, чтобы услышать вас. Решения по вашей работе принимает ваш руководитель, я помогу ему».</div>
+        <div class="world"><h4>🌍 Мировой опыт</h4><p>Skip-level meetings — стандартная практика Google, Microsoft и Intel. Рекомендуемая частота — раз в квартал; цель — слушать, а не управлять, а итоги обсуждаются с непосредственным руководителем.</p></div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <button class="rh" type="button" aria-expanded="false"><span class="num">3</span><span class="t"><b>Хвали публично, корректируй лично и через руководителя</b><small>Признание видят все, замечание слышит только руководитель</small></span><span class="chev">▾</span></button>
+      <div class="rb">
+        <p>Публичное признание мотивирует всю ветку и укрепляет руководителя. Публичная критика агента «через голову» разрушает доверие и к вам, и к руководителю.</p>
+        <div class="grid2">
+          <div class="do"><h4>✓ Делаем</h4><ul><li>Отмечаем успехи агента публично и называем его руководителя.</li><li>Замечания по агенту передаём его руководителю один на один.</li><li>Даём обратную связь по факту: ситуация, поведение, результат.</li></ul></div>
+          <div class="dont"><h4>✕ Не делаем</h4><ul><li>Не делаем замечаний агенту при команде.</li><li>Не «разбираем» ошибки в общих чатах.</li><li>Не присваиваем успех ветки себе, забывая о руководителе.</li></ul></div>
+        </div>
+        <div class="world"><h4>🌍 Мировой опыт</h4><p>Классический принцип «Praise in public, criticize in private». Модель обратной связи SBI (Situation — Behavior — Impact) Центра креативного лидерства (CCL): говорим о конкретной ситуации, поведении и его влиянии, а не о личности.</p></div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <button class="rh" type="button" aria-expanded="false"><span class="num">4</span><span class="t"><b>Открытая дверь — с возвратом в цепочку</b><small>Выслушать агента и вернуть вопрос руководителю</small></span><span class="chev">▾</span></button>
+      <div class="rb">
+        <p>Агент может прийти к куратору напрямую — и его нужно выслушать. Но решение принимается вместе с его руководителем, иначе агенты привыкнут «ходить к тому, кто выше».</p>
+        <div class="grid2">
+          <div class="do"><h4>✓ Делаем</h4><ul><li>Выслушиваем агента внимательно и с уважением.</li><li>Возвращаем вопрос его руководителю и при необходимости обсуждаем втроём.</li><li>Сообщаем руководителю о каждом таком обращении.</li></ul></div>
+          <div class="dont"><h4>✕ Не делаем</h4><ul><li>Не решаем проблему агента в обход руководителя.</li><li>Не обещаем агенту то, что решает его руководитель.</li><li>Не скрываем обращение от руководителя.</li></ul></div>
+        </div>
+        <div class="phrase">«Спасибо, что пришли. Давайте вместе обсудим это с вашим руководителем».</div>
+        <p class="excl"><b>Исключения — действуем сразу:</b> нарушение закона, стандартов компании, интересов клиента, этики, а также конфликт агента с самим руководителем.</p>
+        <div class="world"><h4>🌍 Мировой опыт</h4><p>Open door policy, введённая Hewlett-Packard в рамках «HP Way»: любой сотрудник может обратиться к руководителю любого уровня, но вопрос, как правило, решается в своей цепочке. Правила эскалации в комплаенсе определяют случаи, когда обходить цепочку обязательно.</p></div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <button class="rh" type="button" aria-expanded="false"><span class="num">5</span><span class="t"><b>Развивайте руководителей, а не делайте их работу</b><small>Результат куратора — количество и сила лидеров в ветке</small></span><span class="chev">▾</span></button>
+      <div class="rb">
+        <p>Если куратор сам закрывает сделки и решает конфликты за руководителей, ветка держится только на нём. Сильная структура — это много сильных и самостоятельных руководителей.</p>
+        <div class="grid2">
+          <div class="do"><h4>✓ Делаем</h4><ul><li>Ставим каждому курируемому цель развития на квартал.</li><li>Чаще задаём вопросы, чем даём готовые решения.</li><li>Делимся информацией, чтобы руководители могли решать сами.</li><li>Разбираем сложные случаи вместе, а не вместо руководителя.</li></ul></div>
+          <div class="dont"><h4>✕ Не делаем</h4><ul><li>Не закрываем сложные сделки и конфликты вместо руководителя.</li><li>Не держим ключевую информацию «у себя».</li><li>Не оцениваем свой успех только по личным продажам.</li></ul></div>
+        </div>
+        <div class="world"><h4>🌍 Мировой опыт</h4><p>Энди Гроув (Intel), «Высокоэффективный менеджмент»: результат руководителя — это результат его команды и подразделений под его влиянием. Коучинговая модель GROW Джона Уитмора (Goal — Reality — Options — Will) помогает развивать людей через вопросы.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. IMPORTANT -->
+<section id="important">
+  <div class="wrap">
+    <h2>Что важно для каждого руководителя</h2>
+    <p class="sub">Шесть ключевых тезисов, которые стоит запомнить.</p>
+    <ol class="theses">
+      <li>Один агент — один руководитель. Задачи только через него.</li>
+      <li>Ниже своего уровня я слушаю, а не командую.</li>
+      <li>Хвалю публично, корректирую лично и через руководителя.</li>
+      <li>Дверь открыта, но вопрос возвращается в цепочку.</li>
+      <li>Мой результат — сильные руководители в моей ветке.</li>
+      <li class="ex">Нарушения закона, этики и интересов клиента — исключение: действую сразу.</li>
+    </ol>
+    <div class="formula"><small>Итоговая формула</small><b>Слушаю всех · Ставлю задачи своим · Развиваю руководителей</b></div>
+  </div>
+</section>
+
+<!-- 4. CHECKLIST -->
+<section id="check">
+  <div class="wrap">
+    <h2>Чек-лист самопроверки</h2>
+    <p class="sub">15 утверждений. Отметьте честно, как вы работаете сейчас: «Делаю» или «Не делаю». Ответы сохраняются только в вашем браузере.</p>
+    <div id="clist"></div>
+  </div>
+  <div class="panel" id="panel">
+    <div class="wrap">
+      <span class="stat" id="stat">Отвечено 0 из 15 · верно 0</span>
+      <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+      <button class="btn" type="button" id="reset">Сбросить</button>
+      <div class="verdict" id="verdict" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CONTACTS -->
+<section id="contacts">
+  <div class="wrap">
+    <h2>Контакты департамента</h2>
+    <div class="card contact">
+      <b>Департамент развития накопительного страхования жизни</b>
+      <span>E-mail: <a href="mailto:drnszh@halyklife.kz">drnszh@halyklife.kz</a></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Куратор и его структура: 5 правил взаимодействия</div></footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Reading progress ---------- */
+  var bar = document.getElementById("readbar");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0) + "%";
+    spy();
+  }
+
+  /* ---------- Active nav ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("nav.top a"));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  var current = null;
+  function spy(){
+    var y = 90, idx = -1;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= y) idx = i;
+    }
+    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4) idx = sections.length - 1;
+    if (idx === current) return;
+    current = idx;
+    navLinks.forEach(function(a, i){
+      a.classList.toggle("active", i === idx);
+      if (i === idx && a.scrollIntoView) {
+        var nav = a.parentNode;
+        nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+      }
+    });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll);
+
+  /* ---------- Rules accordion ---------- */
+  var rules = Array.prototype.slice.call(document.querySelectorAll(".rule"));
+  function setOpen(r, open){
+    r.classList.toggle("open", open);
+    r.querySelector(".rh").setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  rules.forEach(function(r){
+    r.querySelector(".rh").addEventListener("click", function(){ setOpen(r, !r.classList.contains("open")); });
+  });
+  document.getElementById("openAll").addEventListener("click", function(){ rules.forEach(function(r){ setOpen(r, true); }); });
+  document.getElementById("closeAll").addEventListener("click", function(){ rules.forEach(function(r){ setOpen(r, false); }); });
+  window.addEventListener("beforeprint", function(){ rules.forEach(function(r){ setOpen(r, true); }); });
+
+  /* ---------- Checklist ---------- */
+  var RULE_NAMES = [
+    "Правило 1. Управляй через руководителя",
+    "Правило 2. Встречи «через уровень»",
+    "Правило 3. Хвали публично, корректируй лично",
+    "Правило 4. Открытая дверь с возвратом в цепочку",
+    "Правило 5. Развивайте руководителей"
+  ];
+  // good: true = правильная практика, false = типичная ошибка
+  var ITEMS = [
+    {r:1, good:true,  q:"Задачи агентам нижних уровней я ставлю только через их руководителя",
+     ok:"Так и есть: один агент — один руководитель, и задачи идут по цепочке.",
+     bad:"Это правильная практика. Ставьте задачи руководителю ветки — он донесёт их до своих людей."},
+    {r:1, good:false, q:"Если не согласен с решением руководителя ветки, я отменяю его сразу, при его людях",
+     ok:"Верно, так делать не стоит. Несогласие обсуждается с руководителем один на один.",
+     bad:"Это ошибка: публичная отмена решения разрушает авторитет руководителя. Как правильно: обсудите несогласие с ним лично, а решение пусть озвучит он сам."},
+    {r:1, good:false, q:"Пишу указания напрямую в общий чат ветки, чтобы было быстрее",
+     ok:"Верно. Указания в общем чате «через голову» создают двойное управление.",
+     bad:"Это ошибка: агенты получают задачи в обход своего руководителя и перестают понимать, кого слушать. Как правильно: передайте задачу руководителю, а он поставит её своим людям."},
+    {r:2, good:true,  q:"Провожу встречи с нижними уровнями не реже раза в квартал и заранее предупреждаю их руководителя",
+     ok:"Отлично — это классический формат skip-level встреч.",
+     bad:"Это правильная практика. Запланируйте встречу «через уровень» раз в квартал и заранее согласуйте её с руководителем."},
+    {r:2, good:false, q:"На встречах с нижними уровнями я раздаю поручения и сразу принимаю решения",
+     ok:"Верно. На таких встречах куратор слушает, а решения принимаются вместе с руководителем.",
+     bad:"Это ошибка: встреча превращается в управление «через голову». Как правильно: слушайте и задавайте вопросы, а выводы передайте руководителю и решите с ним, что делать."},
+    {r:3, good:true,  q:"Отмечая успех агента, я называю и его руководителя",
+     ok:"Отлично — так вы укрепляете и агента, и его руководителя.",
+     bad:"Это правильная практика. Публично хваля агента, называйте и его руководителя: успех ветки — общий."},
+    {r:3, good:false, q:"Делаю замечания агенту при его команде, чтобы другим было неповадно",
+     ok:"Верно. Публичная критика демотивирует и подрывает доверие.",
+     bad:"Это ошибка: публичная критика унижает агента и бьёт по авторитету его руководителя. Как правильно: передайте замечание руководителю один на один, по модели «ситуация — поведение — результат»."},
+    {r:3, good:true,  q:"Замечания по агентам я передаю их руководителю один на один",
+     ok:"Отлично — корректируем лично и через руководителя.",
+     bad:"Это правильная практика. Замечания по агентам передавайте их руководителю наедине — он сам даст обратную связь."},
+    {r:4, good:true,  q:"Когда агент приходит ко мне напрямую, я выслушиваю его и возвращаю вопрос его руководителю",
+     ok:"Отлично — дверь открыта, но вопрос возвращается в цепочку.",
+     bad:"Это правильная практика. Выслушайте агента и предложите обсудить вопрос вместе с его руководителем."},
+    {r:4, good:false, q:"Если агент пришёл ко мне с проблемой, я сам(а) решаю её, не сообщая его руководителю",
+     ok:"Верно. Решение в обход руководителя учит агентов «ходить к тому, кто выше».",
+     bad:"Это ошибка: руководитель теряет контроль и авторитет, а агенты привыкают обходить его. Как правильно: выслушайте агента, сообщите руководителю и решайте вопрос вместе."},
+    {r:4, good:true,  q:"Я знаю, в каких случаях действую сразу: закон, этика, интересы клиента",
+     ok:"Отлично — вы знаете исключения из правила цепочки.",
+     bad:"Это правильная практика. Запомните исключения: нарушение закона, стандартов компании, этики, интересов клиента и конфликт с самим руководителем — здесь действуем сразу."},
+    {r:5, good:true,  q:"У каждого моего курируемого есть цель развития на квартал",
+     ok:"Отлично — так вы системно растите лидеров.",
+     bad:"Это правильная практика. Согласуйте с каждым курируемым одну-две цели развития на ближайший квартал."},
+    {r:5, good:false, q:"Сложные сделки и конфликты в ветке я закрываю сам(а) вместо руководителя",
+     ok:"Верно. Делая работу за руководителя, вы лишаете его роста.",
+     bad:"Это ошибка: ветка начинает держаться только на вас, а руководители не растут. Как правильно: разбирайте сложные случаи вместе с руководителем, но решение и действие оставляйте ему."},
+    {r:5, good:true,  q:"Я чаще задаю вопросы, чем даю готовые решения",
+     ok:"Отлично — это коучинговый подход (модель GROW).",
+     bad:"Это правильная практика. Попробуйте модель GROW: цель — реальность — варианты — действия. Вопросы развивают самостоятельность."},
+    {r:5, good:false, q:"Ключевую информацию по ветке держу у себя, чтобы руководители не принимали решения без меня",
+     ok:"Верно. Удержание информации делает руководителей зависимыми.",
+     bad:"Это ошибка: без информации руководители не могут принимать решения и расти. Как правильно: делитесь ключевыми данными по ветке, чтобы руководители решали сами."}
+  ];
+  var KEY = "kurator-pravila-checklist-v2";
+  var answers = {};
+  function load(){
+    try { var s = window.localStorage.getItem(KEY); if (s) answers = JSON.parse(s) || {}; } catch (e) { answers = {}; }
+  }
+  function save(){
+    try { window.localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {}
+  }
+
+  var list = document.getElementById("clist");
+  var rows = [];
+  for (var g = 1; g <= 5; g++) {
+    var grp = document.createElement("div");
+    grp.className = "cgroup";
+    var h = document.createElement("h3");
+    h.textContent = RULE_NAMES[g - 1];
+    grp.appendChild(h);
+    ITEMS.forEach(function(it, i){
+      if (it.r !== g) return;
+      var el = document.createElement("div");
+      el.className = "item";
+      el.innerHTML = '<div class="q"></div><div class="ans" role="group"><button type="button" data-v="1">Делаю</button><button type="button" data-v="0">Не делаю</button></div><div class="fb" aria-live="polite"></div>';
+      el.querySelector(".q").textContent = (i + 1) + ". " + it.q;
+      el.querySelector(".ans").setAttribute("aria-label", "Ответ на утверждение " + (i + 1));
+      Array.prototype.forEach.call(el.querySelectorAll("button"), function(b){
+        b.addEventListener("click", function(){
+          answers[i] = b.getAttribute("data-v") === "1";
+          save(); render();
+        });
+      });
+      rows[i] = el;
+      grp.appendChild(el);
+    });
+    list.appendChild(grp);
+  }
+
+  function render(){
+    var answered = 0, correct = 0;
+    ITEMS.forEach(function(it, i){
+      var el = rows[i];
+      var has = Object.prototype.hasOwnProperty.call(answers, i);
+      var btns = el.querySelectorAll("button");
+      btns[0].classList.toggle("sel", has && answers[i] === true);
+      btns[1].classList.toggle("sel", has && answers[i] === false);
+      btns[0].setAttribute("aria-pressed", has && answers[i] === true ? "true" : "false");
+      btns[1].setAttribute("aria-pressed", has && answers[i] === false ? "true" : "false");
+      el.classList.remove("ok", "bad");
+      var fb = el.querySelector(".fb");
+      fb.innerHTML = "";
+      if (!has) return;
+      answered++;
+      var right = answers[i] === it.good;
+      if (right) correct++;
+      el.classList.add(right ? "ok" : "bad");
+      var b = document.createElement("b");
+      b.textContent = right ? "✓ Верно. " : "✕ Неверно. ";
+      fb.appendChild(b);
+      fb.appendChild(document.createTextNode(right ? it.ok : it.bad));
+    });
+    var total = ITEMS.length;
+    document.getElementById("stat").textContent = "Отвечено " + answered + " из " + total + " · верно " + correct;
+    document.getElementById("barfill").style.width = (answered / total * 100) + "%";
+    var v = document.getElementById("verdict");
+    if (answered === total) {
+      var p = correct / total, msg;
+      if (p < 0.5) msg = "Зона роста. Начните с правил 1 и 4: они быстрее всего снижают конфликты в структуре.";
+      else if (p < 0.8) msg = "Хорошая база. Выберите 1–2 пункта, отмеченных красным, и исправьте их в этом месяце.";
+      else if (p < 1) msg = "Сильный уровень. Осталось поработать над пунктами, отмеченными красным.";
+      else msg = "Отлично! Вы работаете по всем пяти правилам. Помогите внедрить их своим руководителям.";
+      v.textContent = "Итог: " + correct + " из " + total + " (" + Math.round(p * 100) + "%). " + msg;
+      v.classList.add("show");
+    } else {
+      v.textContent = "";
+      v.classList.remove("show");
+    }
+  }
+
+  document.getElementById("reset").addEventListener("click", function(){
+    answers = {};
+    try { window.localStorage.removeItem(KEY); } catch (e) {}
+    render();
+  });
+
+  load();
+  render();
+  onScroll();
+})();
+</script>
+</body>
+</html>
